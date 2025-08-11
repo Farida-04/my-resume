@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farida Begum — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Farida Begum — B.Tech IT student. Projects, gallery, contact." />
+  <style>
+    /* ---------- Root / Variables ---------- */
+    :root{
+      --bg1: linear-gradient(180deg,#a8e0ff,#cfefff 40%,#dff7ff 60%);
+      --accent:#00a3ff;
+      --card:#ffffffaa;
+      --glass: rgba(255,255,255,0.12);
+      --muted:#6b7280;
+      --maxw:1100px;
+      --shadow: 0 10px 30px rgba(10,20,40,0.15);
+      --glass-border: 1px solid rgba(255,255,255,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ---------- Global ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg1);
+      color:#0b1320;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:30px}
+
+    /* ---------- Header / Nav ---------- */
+    header{
+      position:fixed;left:0;right:0;top:18px;z-index:40;backdrop-filter: blur(6px);
+      display:flex;justify-content:center;
+      pointer-events:none
+    }
+    .nav-wrap{width:95%;max-width:var(--maxw);pointer-events:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#7de0ff);box-shadow:var(--shadow);font-weight:700;color:#fff}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:#06314b;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{background:#ffffffaa}
+    .cta{background:linear-gradient(90deg,var(--accent),#00ffd1);padding:10px 16px;border-radius:10px;color:#002;box-shadow:0 8px 20px rgba(0,160,255,.12);}
+
+    /* ---------- Hero (sky + ocean) ---------- */
+    .hero{min-height:70vh;display:grid;align-items:center;position:relative;overflow:hidden}
+    .hero-inner{display:flex;gap:40px;align-items:center;padding-top:60px}
+    .intro{flex:1}
+    h1{font-size:2.1rem;margin:0 0 10px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .actions{display:flex;gap:12px}
+
+    /* --- Sky (floating clouds & moon) --- */
+    .sky{position:absolute;left:0;right:0;top:0;bottom:30%;pointer-events:none}
+    .cloud{position:absolute;background:rgba(255,255,255,.9);height:60px;border-radius:40px;filter:blur(6px);opacity:.9}
+    .cloud.c1{left:5%;top:8%;width:220px}
+    .cloud.c2{left:40%;top:2%;width:160px}
+    .cloud.c3{right:8%;top:12%;width:200px}
+    @keyframes floatx{0%{transform:translateX(-20px)}50%{transform:translateX(20px)}100%{transform:translateX(-20px)}}
+    .cloud{animation:floatx 12s ease-in-out infinite}
+
+    /* --- Ocean (layered waves) --- */
+    .ocean{position:relative;z-index:6;height:45vh;width:100%;bottom:0;left:0}
+    .wave{position:absolute;left:0;right:0;bottom:0;height:120px;border-radius:100% 100% 0 0;transform:translateY(40%) scaleX(1.2)}
+    .wave.w1{background:linear-gradient(180deg,#0077b6,#00a3ff);opacity:.95;animation:wave1 6s linear infinite}
+    .wave.w2{background:linear-gradient(180deg,#005f86,#0090cc);opacity:.6;bottom:10px;animation:wave2 8s linear infinite}
+    .wave.w3{background:linear-gradient(180deg,#003f56,#006b8f);opacity:.45;bottom:20px;animation:wave3 10s linear infinite}
+    @keyframes wave1{0%{transform:translateX(0) translateY(40%) scaleX(1.2)}50%{transform:translateX(-30%) translateY(42%) scaleX(1.22)}100%{transform:translateX(0) translateY(40%) scaleX(1.2)}}
+    @keyframes wave2{0%{transform:translateX(0) translateY(40%) scaleX(1.2)}50%{transform:translateX(30%) translateY(44%) scaleX(1.18)}100%{transform:translateX(0) translateY(40%) scaleX(1.2)}}
+    @keyframes wave3{0%{transform:translateX(0) translateY(40%) scaleX(1.15)}50%{transform:translateX(-20%) translateY(46%) scaleX(1.17)}100%{transform:translateX(0) translateY(40%) scaleX(1.15)}}
+    .hero-card{background:var(--card);padding:18px;border-radius:16px;box-shadow:var(--shadow);max-width:420px}
+
+    /* ---------- Sections ---------- */
+    section{padding:80px 0}
+    .grid{display:grid;gap:20px}
+    .two-col{grid-template-columns:1fr 1fr}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.7), rgba(255,255,255,.55));padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(10,20,40,0.06)}
+
+    /* ---------- Projects ---------- */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .project{padding:16px;border-radius:12px;background:var(--glass);border:var(--glass-border)}
+    .project h4{margin:.25rem 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:.75rem;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.08)}
+
+    /* ---------- Gallery ---------- */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:100}
+    .modal.open{display:flex}
+    .modal img{max-width:90%;max-height:80%;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* ---------- Contact ---------- */
+    form{display:grid;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(10,20,40,0.06)}
+    button[type=submit]{padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#6fffd2);font-weight:700}
+
+    /* ---------- Footer ---------- */
+    footer{padding:30px 0;text-align:center;color:var(--muted)}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:900px){
+      h1{font-size:1.6rem}
+      .hero-inner{flex-direction:column}
+      header{top:10px}
+      .logo{width:46px;height:46px}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo">FB</div>
+        <div>
+          <div style="font-weight:700">Farida Begum</div>
+          <div style="font-size:12px;color:var(--muted)">B.Tech IT • Web & AI enthusiast</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#gallery">Gallery</a>
+        <a class="cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="sky">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="intro">
+          <h1>Hi — I'm <span style="color:var(--accent)">Farida</span>. I build things on the web.</h1>
+          <p class="lead">B.Tech IT student (Dhanekula Institute). I love building full-stack projects, exploring AI experiments, and designing clean user experiences.</p>
+          <div class="actions">
+            <a class="cta" href="#projects">See projects</a>
+            <a href="#contact" style="padding:10px 14px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.05);text-decoration:none">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3 style="margin-top:0">Quick stats</h3>
+          <ul style="margin:0;padding:0;list-style:none">
+            <li><strong>Years learning:</strong> 3+</li>
+            <li><strong>Top skills:</strong> Java, Python, HTML/CSS/JS</li>
+            <li><strong>Certificates:</strong> Infosys — AI, DevOps, Cybersecurity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ocean">
+        <div class="wave w1"></div>
+        <div class="wave w2"></div>
+        <div class="wave w3"></div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="card">
+        <h2>About me</h2>
+        <p>I am a B.Tech student in Information Technology (3rd year). My goal is to secure a high-paying job in an MNC and build AI projects. I enjoy music, travelling, and designing small web apps.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <h2>Selected projects</h2>
+      <div class="projects" aria-live="polite">
+        <div class="project">
+          <h4>AI for Fake News Detection</h4>
+          <p class="muted">Python, NLP, Flask</p>
+          <div class="tags"><span class="tag">NLP</span><span class="tag">Flask</span><span class="tag">Python</span></div>
+        </div>
+        <div class="project">
+          <h4>Food Calorie Detection (Prototype)</h4>
+          <p class="muted">CNN, TensorFlow, Flask</p>
+          <div class="tags"><span class="tag">TensorFlow</span><span class="tag">Computer Vision</span></div>
+        </div>
+        <div class="project">
+          <h4>Personal Budget Tracker</h4>
+          <p class="muted">HTML, JS</p>
+          <div class="tags"><span class="tag">Frontend</span><span class="tag">Project</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <h2>Skills</h2>
+      <div class="two-col grid">
+        <div class="card">
+          <h3>Languages</h3>
+          <p>Java, Python, JavaScript, HTML, CSS</p>
+        </div>
+        <div class="card">
+          <h3>Tools & Frameworks</h3>
+          <p>TensorFlow, Flask, Git, Linux, VS Code</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="container">
+      <h2>Gallery</h2>
+      <p class="muted">Click an image to view larger.</p>
+      <div class="gallery" id="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=60" alt="ocean view" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200&q=60" alt="mountains" data-full="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=60" alt="night sky" data-full="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=60" alt="city" data-full="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600&q=80">
+      </div>
+    </section>
+
+    <div class="modal" id="modal">
+      <img src="" alt="expanded" id="modal-img">
+    </div>
+
+    <section id="contact" class="container">
+      <h2>Contact</h2>
+      <div class="two-col grid">
+        <div class="card">
+          <h3>Let's connect</h3>
+          <p>You can reach me at: <strong>faridabegum872004@gmail.com</strong></p>
+          <p>Or find me on <a href="https://www.linkedin.com/in/farida-begum-59b87b26a" target="_blank">LinkedIn</a> and <a href="https://github.com/Farida-04" target="_blank">GitHub</a>.</p>
+        </div>
+        <div class="card">
+          <form id="contact-form" onsubmit="return false;">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Your email" required>
+            <textarea id="message" rows="4" placeholder="Message"></textarea>
+            <button type="submit" id="send">Send message</button>
+          </form>
+          <small class="muted">(This demo contact form does not send email. Save to your server or wire to an email API.)</small>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">© <span id="year"></span> Farida Begum — Built with ❤️ using HTML, CSS & JS</div>
+    </footer>
+  </main>
+
+  <script>
+    // small utilities
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}        
+      })
+    })
+
+    // Gallery modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    document.getElementById('gallery-grid').addEventListener('click', e=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      modalImg.src = img.dataset.full || img.src;
+      modal.classList.add('open');
+    })
+    modal.addEventListener('click', ()=>{ modal.classList.remove('open'); modalImg.src = ''; })
+
+    // Contact form demo handler
+    document.getElementById('send').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email){alert('Please provide name and email.');return}
+      // show a friendly confirmation — in real app send to backend
+      alert('Thanks, '+name+"! Your message is noted. (This demo doesn't send email.)");
+      document.getElementById('contact-form').reset();
+    })
+
+    // Accessibility: keyboard close modal
+    window.addEventListener('keydown', e=>{ if(e.key==='Escape') modal.classList.remove('open'); })
+  </script>
+</body>
+</html>
